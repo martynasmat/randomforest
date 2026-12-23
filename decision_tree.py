@@ -1,15 +1,18 @@
 from node import Node
 import pandas as pd
+import random
 
 class DecisionTreeClassifier:
     def __init__(
             self,
             data: pd.DataFrame,
             target: pd.Series,
+            random_state: int = 42
     ):
         self.root = Node(None, None, None, None, None)
         self.data = data
         self.target = target
+        self.random_state = random.Random(random_state)
 
     @staticmethod
     def calculate_set_gini(
@@ -45,7 +48,7 @@ class DecisionTreeClassifier:
                 None,
                 None,
                 None,
-                target.mode()[0],
+                self.random_state.choice(target.mode())
             )
 
         min_gini = float("inf")
