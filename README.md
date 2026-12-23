@@ -12,7 +12,7 @@ Candidate splits are evaluated using mid-points between sorted distinct observat
 ### Stopping criteria:
 
 - All remaining observations are of the same class
-- All feature values are constant within a node (class with the most observations is assigned to the leaf node in this case, or randomly in case of a tie - `self.random_state`)
+- All feature values are identical within a node (class with the most observations is assigned to the leaf node in this case, or randomly in case of a tie - `self.random_state`)
 
 ### Limitations:
 
@@ -30,7 +30,7 @@ New objects are given the class predicted by the most trees (chosen randomly in 
 
 ## Limitations
 
-- No configurable hyperparameters
+- No configurable hyperparameters (except number of trees)
 - No pre-pruning or post-pruning
 - No regression
 - Only numerical features
