@@ -51,15 +51,14 @@ class DecisionTreeRF:
         return
 
     def train_loop(self, target: pd.Series, data: pd.DataFrame) -> Node:
-        random_features = self.random_state.choice(data.columns, int(math.sqrt(len(data.columns))), replace=False)
-        if target.unique().size == 1 or (data[random_features].nunique() == 1).all():
-            return Node(
-                None,
-                None,
-                None,
-                None,
-                self.random_state.choice(target.mode())
-            )
+        n_unique = data.nunique()
+        splittable = data.columns[n_unique > 1]
+
+        if target.nunique() == 1 or len(splittable) == 0:
+            return Node(classify_as=self.random_state.choice(target.mode()))
+
+        n_features = min(int(math.sqrt(len(data.columns))), len(splittable))
+        random_features = self.random_state.choice(splittable, n_features, replace=False)
 
         min_gini = float("inf")
         for feature in random_features:

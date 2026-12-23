@@ -20,3 +20,18 @@ Candidate splits are evaluated using mid-points between sorted distinct observat
 - No pre-pruning or post-pruning
 - No regression
 - Only numerical features
+
+## Random Forest
+
+### Implementation
+
+This algorithm uses N decision trees from the implementation above, except every node gets a random sample of `sqrt(len(features))` instead of the whole feature space.
+New objects are given the class predicted by the most trees (chosen randomly in case of a tie). Each tree is given a bootstrapped sample of the original dataset.
+
+## Limitations
+
+- No configurable hyperparameters
+- No pre-pruning or post-pruning
+- No regression
+- Only numerical features
+- Slow on larger datasets
